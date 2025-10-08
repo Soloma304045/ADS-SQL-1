@@ -1,0 +1,78 @@
+WITH delayed_flights AS (
+    SELECT flight_id, status
+    FROM flights
+    WHERE status = 'Delayed'
+)
+SELECT flight_id AS id, 
+    scheduled_arrival AS schedule, 
+    actual_arrival AS actual, 
+    status
+FROM flights
+WHERE flight_id IN (SELECT flight_id FROM delayed_flights) AND 
+    actual_arrival = scheduled_arrival
+LIMIT 100;
+
+ id | schedule | actual | status 
+----+----------+--------+--------
+(0 rows)
+
+
+
+
+
+WITH delayed_flights AS (
+    SELECT flight_id, status
+    FROM flights
+    WHERE status = 'Delayed'
+)
+SELECT flight_id AS id, 
+    scheduled_arrival AS schedule, 
+    actual_arrival AS actual, 
+    status
+FROM flights
+WHERE flight_id IN (SELECT flight_id FROM delayed_flights);
+
+  id   |        schedule        | actual | status  
+-------+------------------------+--------+---------
+   348 | 2017-08-16 12:20:00+03 |        | Delayed
+   761 | 2017-08-16 11:50:00+03 |        | Delayed
+   974 | 2017-08-15 19:35:00+03 |        | Delayed
+  2469 | 2017-08-15 17:45:00+03 |        | Delayed
+  5377 | 2017-08-16 18:20:00+03 |        | Delayed
+  5858 | 2017-08-16 15:50:00+03 |        | Delayed
+  7895 | 2017-08-16 17:35:00+03 |        | Delayed
+  9921 | 2017-08-16 11:10:00+03 |        | Delayed
+ 11084 | 2017-08-16 14:50:00+03 |        | Delayed
+ 11232 | 2017-08-16 17:40:00+03 |        | Delayed
+ 13124 | 2017-08-16 11:55:00+03 |        | Delayed
+ 13756 | 2017-08-16 15:25:00+03 |        | Delayed
+ 14933 | 2017-08-15 20:00:00+03 |        | Delayed
+ 18454 | 2017-08-16 15:00:00+03 |        | Delayed
+ 19062 | 2017-08-16 14:55:00+03 |        | Delayed
+ 19119 | 2017-08-16 15:30:00+03 |        | Delayed
+ 22387 | 2017-08-16 17:50:00+03 |        | Delayed
+ 23499 | 2017-08-16 14:55:00+03 |        | Delayed
+ 23693 | 2017-08-16 17:50:00+03 |        | Delayed
+ 25258 | 2017-08-16 11:45:00+03 |        | Delayed
+ 25331 | 2017-08-16 11:40:00+03 |        | Delayed
+ 25965 | 2017-08-15 19:50:00+03 |        | Delayed
+ 31356 | 2017-08-16 12:30:00+03 |        | Delayed
+ 31783 | 2017-08-16 16:35:00+03 |        | Delayed
+ 33732 | 2017-08-16 13:15:00+03 |        | Delayed
+ 34275 | 2017-08-16 15:25:00+03 |        | Delayed
+ 35531 | 2017-08-16 18:50:00+03 |        | Delayed
+ 36334 | 2017-08-16 11:30:00+03 |        | Delayed
+ 36780 | 2017-08-16 13:45:00+03 |        | Delayed
+ 44520 | 2017-08-16 18:35:00+03 |        | Delayed
+ 45065 | 2017-08-15 19:35:00+03 |        | Delayed
+ 46165 | 2017-08-15 18:00:00+03 |        | Delayed
+ 48197 | 2017-08-16 13:55:00+03 |        | Delayed
+ 49941 | 2017-08-16 12:20:00+03 |        | Delayed
+ 50967 | 2017-08-16 14:10:00+03 |        | Delayed
+ 53170 | 2017-08-16 14:25:00+03 |        | Delayed
+ 59329 | 2017-08-15 20:15:00+03 |        | Delayed
+ 61392 | 2017-08-16 14:55:00+03 |        | Delayed
+ 62292 | 2017-08-16 14:00:00+03 |        | Delayed
+ 62623 | 2017-08-16 15:10:00+03 |        | Delayed
+ 63969 | 2017-08-16 12:35:00+03 |        | Delayed
+(41 rows)

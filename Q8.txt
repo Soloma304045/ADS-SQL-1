@@ -1,0 +1,127 @@
+\o result.txt
+WITH RECURSIVE
+destinations (departure, arrival, route, depth) AS (
+    SELECT f.departure_airport::TEXT,
+    f.arrival_airport,
+    ARRAY[f.departure_airport::TEXT, f.arrival_airport],
+    0
+    FROM routes AS f WHERE f.departure_airport = 'CEK'
+UNION ALL
+    SELECT d.arrival, 
+        f.arrival_airport, 
+        d.route || f.arrival_airport,
+        d.depth + 1
+    FROM destinations AS d
+    JOIN routes AS f ON d.arrival = f.departure_airport
+    WHERE f.arrival_airport <> ALL(d.route) AND
+    d.depth < 1)
+SELECT * 
+FROM destinations
+LIMIT 100;
+\o
+
+
+ departure | arrival |     route     | depth 
+-----------+---------+---------------+-------
+ CEK       | SWT     | {CEK,SWT}     |     0
+ CEK       | VOG     | {CEK,VOG}     |     0
+ CEK       | SGC     | {CEK,SGC}     |     0
+ CEK       | SGC     | {CEK,SGC}     |     0
+ CEK       | STW     | {CEK,STW}     |     0
+ CEK       | DME     | {CEK,DME}     |     0
+ CEK       | IKT     | {CEK,IKT}     |     0
+ CEK       | PEE     | {CEK,PEE}     |     0
+ SGC       | UIK     | {CEK,SGC,UIK} |     1
+ SGC       | UIK     | {CEK,SGC,UIK} |     1
+ DME       | PKV     | {CEK,DME,PKV} |     1
+ DME       | UUA     | {CEK,DME,UUA} |     1
+ IKT       | NYM     | {CEK,IKT,NYM} |     1
+ DME       | PEZ     | {CEK,DME,PEZ} |     1
+ DME       | PEZ     | {CEK,DME,PEZ} |     1
+ DME       | GRV     | {CEK,DME,GRV} |     1
+ DME       | TBW     | {CEK,DME,TBW} |     1
+ DME       | TBW     | {CEK,DME,TBW} |     1
+ STW       | SVO     | {CEK,STW,SVO} |     1
+ SGC       | HTA     | {CEK,SGC,HTA} |     1
+ SGC       | HTA     | {CEK,SGC,HTA} |     1
+ DME       | BAX     | {CEK,DME,BAX} |     1
+ DME       | EYK     | {CEK,DME,EYK} |     1
+ DME       | LPK     | {CEK,DME,LPK} |     1
+ STW       | RGK     | {CEK,STW,RGK} |     1
+ DME       | URJ     | {CEK,DME,URJ} |     1
+ DME       | NNM     | {CEK,DME,NNM} |     1
+ DME       | EGO     | {CEK,DME,EGO} |     1
+ DME       | NSK     | {CEK,DME,NSK} |     1
+ DME       | BTK     | {CEK,DME,BTK} |     1
+ DME       | NAL     | {CEK,DME,NAL} |     1
+ DME       | TOF     | {CEK,DME,TOF} |     1
+ DME       | PKC     | {CEK,DME,PKC} |     1
+ DME       | NUX     | {CEK,DME,NUX} |     1
+ DME       | UUS     | {CEK,DME,UUS} |     1
+ VOG       | SVO     | {CEK,VOG,SVO} |     1
+ PEE       | OVB     | {CEK,PEE,OVB} |     1
+ DME       | KGD     | {CEK,DME,KGD} |     1
+ IKT       | LED     | {CEK,IKT,LED} |     1
+ DME       | KZN     | {CEK,DME,KZN} |     1
+ DME       | KHV     | {CEK,DME,KHV} |     1
+ DME       | MRV     | {CEK,DME,MRV} |     1
+ DME       | ROV     | {CEK,DME,ROV} |     1
+ DME       | ROV     | {CEK,DME,ROV} |     1
+ DME       | KUF     | {CEK,DME,KUF} |     1
+ DME       | KRR     | {CEK,DME,KRR} |     1
+ DME       | OVB     | {CEK,DME,OVB} |     1
+ DME       | HMA     | {CEK,DME,HMA} |     1
+ DME       | GDZ     | {CEK,DME,GDZ} |     1
+ IKT       | GDX     | {CEK,IKT,GDX} |     1
+ SGC       | OVB     | {CEK,SGC,OVB} |     1
+ SGC       | OVB     | {CEK,SGC,OVB} |     1
+ DME       | VKT     | {CEK,DME,VKT} |     1
+ SGC       | SVX     | {CEK,SGC,SVX} |     1
+ SGC       | SVX     | {CEK,SGC,SVX} |     1
+ VOG       | ROV     | {CEK,VOG,ROV} |     1
+ DME       | DYR     | {CEK,DME,DYR} |     1
+ PEE       | MRV     | {CEK,PEE,MRV} |     1
+ DME       | JOK     | {CEK,DME,JOK} |     1
+ DME       | ARH     | {CEK,DME,ARH} |     1
+ DME       | PES     | {CEK,DME,PES} |     1
+ DME       | NJC     | {CEK,DME,NJC} |     1
+ DME       | KRO     | {CEK,DME,KRO} |     1
+ IKT       | ARH     | {CEK,IKT,ARH} |     1
+ DME       | BZK     | {CEK,DME,BZK} |     1
+ DME       | BZK     | {CEK,DME,BZK} |     1
+ DME       | BZK     | {CEK,DME,BZK} |     1
+ PEE       | CNN     | {CEK,PEE,CNN} |     1
+ VOG       | VKO     | {CEK,VOG,VKO} |     1
+ DME       | LED     | {CEK,DME,LED} |     1
+ DME       | LED     | {CEK,DME,LED} |     1
+ DME       | LED     | {CEK,DME,LED} |     1
+ DME       | LED     | {CEK,DME,LED} |     1
+ PEE       | VKO     | {CEK,PEE,VKO} |     1
+ DME       | VOZ     | {CEK,DME,VOZ} |     1
+ SGC       | VKT     | {CEK,SGC,VKT} |     1
+ SGC       | VKT     | {CEK,SGC,VKT} |     1
+ SGC       | VKT     | {CEK,SGC,VKT} |     1
+ SGC       | VKT     | {CEK,SGC,VKT} |     1
+ STW       | VKO     | {CEK,STW,VKO} |     1
+ DME       | URS     | {CEK,DME,URS} |     1
+ DME       | KEJ     | {CEK,DME,KEJ} |     1
+ PEE       | ARH     | {CEK,PEE,ARH} |     1
+ PEE       | ARH     | {CEK,PEE,ARH} |     1
+ IKT       | KZN     | {CEK,IKT,KZN} |     1
+ DME       | ESL     | {CEK,DME,ESL} |     1
+ DME       | SCW     | {CEK,DME,SCW} |     1
+ DME       | ABA     | {CEK,DME,ABA} |     1
+ DME       | OVS     | {CEK,DME,OVS} |     1
+ DME       | OVS     | {CEK,DME,OVS} |     1
+ IKT       | MJZ     | {CEK,IKT,MJZ} |     1
+ PEE       | SVX     | {CEK,PEE,SVX} |     1
+ PEE       | SVX     | {CEK,PEE,SVX} |     1
+ DME       | KVX     | {CEK,DME,KVX} |     1
+ IKT       | SGC     | {CEK,IKT,SGC} |     1
+ SGC       | IKT     | {CEK,SGC,IKT} |     1
+ SGC       | IKT     | {CEK,SGC,IKT} |     1
+ DME       | ULV     | {CEK,DME,ULV} |     1
+ DME       | ASF     | {CEK,DME,ASF} |     1
+ SGC       | URS     | {CEK,SGC,URS} |     1
+(100 rows)
+

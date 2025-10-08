@@ -1,0 +1,27 @@
+WITH cityCount AS (
+    SELECT DISTINCT t.passenger_id AS passenger, COUNT(a.city) AS cities
+    FROM tickets AS t
+    JOIN ticket_flights tf ON t.ticket_no = tf.ticket_no
+    JOIN flights f ON tf.flight_id = f.flight_id
+    JOIN airports a ON f.arrival_airport = a.airport_code
+    GROUP BY t.passenger_id
+)
+SELECT passenger_id AS id, passenger_name AS name, STRING_AGG(DISTINCT a.city, ', ') AS cities
+FROM tickets AS t
+JOIN ticket_flights tf ON t.ticket_no = tf.ticket_no
+JOIN flights f ON tf.flight_id = f.flight_id
+JOIN airports a ON f.arrival_airport = a.airport_code
+WHERE t.passenger_id = (
+    SELECT passenger
+    FROM cityCount
+    ORDER BY cities DESC
+    LIMIT 1
+)
+GROUP BY passenger_id, passenger_name
+LIMIT 100;
+
+     id      |      name       |             cities              
+-------------+-----------------+---------------------------------
+ 9002 067892 | OKSANA DENISOVA | Анапа, Белгород, Брянск, Москва
+(1 row)
+

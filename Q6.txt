@@ -1,0 +1,17 @@
+\o result.txt
+WITH avg AS (
+    SELECT AVG(total_amount) AS amount
+    FROM bookings
+)
+SELECT book_ref AS book, total_amount AS amount, (SELECT * FROM avg) AS average_amount
+FROM bookings
+WHERE total_amount * 1.0 / (SELECT * FROM avg) > 15
+LIMIT 100;
+\o
+
+
+  book  |   amount   |   average_amount   
+--------+------------+--------------------
+ 3B54BB | 1204500.00 | 79207.573896294948
+(1 row)
+
